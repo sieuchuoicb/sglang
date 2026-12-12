@@ -22,6 +22,8 @@ IMAGE_PLACEHOLDER = "<|vision_start|><|image_pad|><|vision_end|>"
 def _qwen_vl_processor():
     def fake_base_init(self, hf_config, server_args, _processor, *args, **kwargs):
         self.hf_config = hf_config
+        self._processor = _processor
+        self._tokenizer = _processor.tokenizer
         self.skip_tokenizer_init = False
         self.disable_fast_image_processor = True
 
